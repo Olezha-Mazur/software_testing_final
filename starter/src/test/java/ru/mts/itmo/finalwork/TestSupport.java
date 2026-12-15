@@ -6,7 +6,6 @@ import java.nio.file.Path;
 import java.time.Duration;
 import java.util.UUID;
 
-/** Готовая инфраструктура: новая настоящая БД и HTTP-сервер для каждого теста. */
 public final class TestSupport implements AutoCloseable {
     public final App app;
     private final HttpClient client=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build();
@@ -20,7 +19,6 @@ public final class TestSupport implements AutoCloseable {
     }
     public Page page() {
         playwright=Playwright.create(); BrowserType.LaunchOptions options=new BrowserType.LaunchOptions().setHeadless(true);
-        // Необязательный путь нужен только для диагностики локальной среды преподавателя.
         String executable=System.getenv("WORKSHOP_BROWSER");if(executable!=null&&!executable.isBlank())options.setExecutablePath(Path.of(executable));
         browser=playwright.chromium().launch(options);Page p=browser.newPage();p.setDefaultTimeout(5000);p.navigate(app.baseUrl());return p;
     }

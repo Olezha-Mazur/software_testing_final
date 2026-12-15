@@ -7,12 +7,9 @@ code{font: .9em/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}p code,li cod
 table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;font-size:15px}th,td{min-width:120px;border:1px solid #d5d8de;padding:9px 12px;vertical-align:top;text-align:left}th:first-child,td:first-child{min-width:90px}th{background:#f6f7f9}blockquote{margin:24px 0;padding:8px 22px;border-left:4px solid #e30611;background:#fff6f6}.muted{color:#575e69;font-size:14px}.toc{border:1px solid #ddd;border-radius:8px;padding:12px 20px;font-size:15px}.toc ul{padding-left:22px}.toc li{margin:.2em 0}footer{margin-top:32px;border-top:1px solid #ddd;padding-top:16px;font-size:14px;color:#575e69}
 @media(max-width:650px){main{margin:0;padding:22px 18px;border-radius:0}h1{font-size:28px}nav{gap:7px 12px}}
 @media print{body,main{background:white}main{margin:0;padding:0;max-width:none}nav,.toc{display:none}pre{white-space:pre-wrap}table{display:table;font-size:10px}h2,h3{break-after:avoid}}
-</style></head><body><main><nav aria-label="Материалы итоговой работы"><a href="index.html">Материалы</a><a href="%D0%97%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5.html">Задание</a><a href="%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F.html">Спецификация</a><a href="%D0%A1%D0%B2%D1%8F%D0%B7%D1%8C%20%D1%81%20%D0%BA%D1%83%D1%80%D1%81%D0%BE%D0%BC.html">Связь с курсом</a><a href="starter/README.html">Стартовый проект</a><a href="%D0%A8%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%20%D0%BE%D1%82%D1%87%D1%91%D1%82%D0%B0.html">Шаблон отчёта</a></nav>
-<details class="toc"><summary>Содержание документа</summary><ul><li><a href="#критерии-и-риски">Критерии и риски</a></li><li><a href="#воспроизводимость-стабильность-и-регресс">Воспроизводимость, стабильность и регресс</a></li><li><a href="#исследовательская-сессия--20-минут">Исследовательская сессия — 20 минут</a></li><li><a href="#нагрузка">Нагрузка</a></li><li><a href="#три-метрики">Три метрики</a></li><li><a href="#короткие-связи-с-остальными-темами">Короткие связи с остальными темами</a></li><li><a href="#решение">Решение</a></li></ul></details>
+</style></head><body><main><nav aria-label="Материалы итоговой работы"><a href="%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F.html">Спецификация</a><a href="starter/README.html">Стартовый проект</a><a href="%D0%9E%D1%82%D1%87%D0%B5%D1%82.html">Отчёт</a></nav>
+<details class="toc"><summary>Содержание документа</summary><ul><li><a href="#критерии-и-риски">Критерии и риски</a></li><li><a href="#воспроизводимость-стабильность-и-регресс">Воспроизводимость, стабильность и регресс</a></li><li><a href="#исследовательская-сессия">Исследовательская сессия</a></li><li><a href="#нагрузка">Нагрузка</a></li><li><a href="#три-метрики">Три метрики</a></li><li><a href="#решение">Решение</a></li></ul></details>
 <h1 id="решение-о-выпуске--итоговый-отчёт">Решение о выпуске — итоговый отчёт</h1>
-<p>Автор работы — Олег (имя из локальной конфигурации Git, ФИО требует уточнения). Версия приложения — 1.0.0. Дата по локальным журналам — 14 декабря 2026 года, MSK. Локальный Git подключён к репозиторию <code>Olezha-Mazur/software_testing_final</code>. На момент обновления отчёта первый коммит ещё не создан. ZIP фиксирует локальный комплект. Исходники комплекта сверяются по <code>SHA256SUMS.txt</code>.</p>
-<p>Среда — macOS 15.7.9 arm64, Microsoft OpenJDK 21.0.8. В начальной диагностике использовался Maven 3.10.0. Параметры ОС и JDK штатных прогонов подтверждены в Surefire XML. В POM закреплены H2 2.3.232, Playwright Java 1.56.0 и Allure 2.29.0. Preflight прошёл в 23:42 MSK. <a href="starter/artifacts/preflight_1797280940225/summary.properties">Сводка</a> · <a href="starter/artifacts/preflight_1797280940225/site/allure-maven-plugin/index.html">Allure</a></p>
-<p>Рабочее время по локальным отметкам — чтение задания и диагностика начаты около 23:15, офлайн unit-прогон в 23:19, проверка мутанта и повторная диагностика в 23:20. Точного хронометража разработки нет. Штатные прогоны выполнены в 23:42–23:44, нагрузка — в 23:46 MSK. Фактических записей ручной сессии пока нет.</p>
 <h2 id="критерии-и-риски">Критерии и риски</h2>
 <table>
 <thead>
@@ -85,15 +82,15 @@ table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;font-s
 <td>AC-09</td>
 <td>Chromium. Создать заказ из 3 единиц, открыть детали, отменить. Строка меняется на <code>CANCELLED</code>, кнопка блокируется, <code>performance.timeOrigin</code> сохраняется</td>
 <td>UI01</td>
-<td>Оба full и smoke подтвердили создание, открытие деталей и обновление строки после отмены без перезагрузки.</td>
-<td>Уже открытая панель после отмены и переключение пользователя остаются целью ручной сессии.</td>
+<td>Оба full и smoke подтвердили создание, открытие деталей и обновление строки после отмены без перезагрузки. Ручная сессия выявила устаревшие данные в уже открытых деталях.</td>
+<td>Нужно согласовать ожидание для открытой панели. Поведение при задержках сети отдельно не подтверждено.</td>
 </tr>
 <tr>
 <td>AC-10</td>
 <td>Пустое название. Ожидание реального POST и HTTP 400, точный серверный текст в <code>alert</code>, 0 строк</td>
 <td>UI02</td>
-<td>Оба full подтвердили реальный HTTP 400, видимое сообщение и отсутствие новой строки.</td>
-<td>Другие браузеры и экранный диктор.</td>
+<td>Оба full подтвердили HTTP 400 для пустого названия, видимое сообщение и отсутствие новой строки. В ручной сессии API вернул <code>VALIDATION</code> для пустого названия и пробелов, новые строки отсутствовали.</td>
+<td>Отдельный HTTP-статус для пробелов в ручном прогоне не записан. Экранный диктор вне охвата.</td>
 </tr>
 </tbody>
 </table>
@@ -117,7 +114,7 @@ table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;font-s
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">6</td>
 <td>API03 в smoke, API04–API06 в full</td>
-<td>Поведение UI при быстром переключении пользователя, интеграция с реальной аутентификацией</td>
+<td>При наблюдавшихся переключениях данные актуальны. Остались задержки ответов и интеграция с реальной аутентификацией</td>
 </tr>
 <tr>
 <td>На границе скидки магазин выставляет неверную сумму</td>
@@ -141,7 +138,7 @@ table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;font-s
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">6</td>
 <td>UI01 в smoke, API05 и DB01 в full</td>
-<td>Одновременные операции, детали уже открытого заказа</td>
+<td>Одновременные операции. Подтверждена несогласованность статусов строки и уже открытой панели</td>
 </tr>
 <tr>
 <td>Ошибка пустой формы выглядит как успешное создание</td>
@@ -187,7 +184,7 @@ table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;font-s
 </tr>
 </tbody>
 </table>
-<p>Три выбранных сценария дают четыре исполнения из-за двух наборов данных DB02. Ниже <code>Выполнено</code> означает число реально выполненных тестов. Секунды по <code>RunChecks</code> относятся к фазе Maven <code>clean test</code>. Генерация Allure измерялась отдельным вызовом Maven.</p>
+<p>Три выбранных сценария дают четыре исполнения из-за двух наборов данных DB02. После прогонов на указанном SHA из <code>TestSupport.java</code> удалены два комментария. Ниже <code>Выполнено</code> означает число реально выполненных тестов. Секунды по <code>RunChecks</code> относятся к фазе Maven <code>clean test</code>. Генерация Allure измерялась отдельным вызовом Maven.</p>
 <table>
 <thead>
 <tr>
@@ -243,61 +240,37 @@ table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;font-s
 <td><a href="starter/artifacts/smoke_1797281064103/summary.properties">Сводка</a> · <a href="starter/artifacts/smoke_1797281064103/surefire-reports/">Surefire</a> · <a href="starter/artifacts/smoke_1797281064103/site/allure-maven-plugin/index.html">Allure</a></td>
 </tr>
 <tr>
-<td>Локальная попытка <code>failure</code></td>
-<td><code>RunChecks failure</code>, локально</td>
+<td>CI успешный, ITMO checks (full) #1</td>
+<td>GitHub Actions, <code>full</code>, Ubuntu 24.04 x64, Temurin 21.0.13.1</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">36</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0.721</td>
-<td><a href="starter/artifacts/failure_1797279604093/summary.properties">Summary</a>. Сигнал теста не достигнут</td>
-</tr>
-<tr>
-<td>Unit, отдельная диагностика</td>
-<td><code>javac</code> и JUnit Platform 1.11.3, Jupiter 5.11.3 и Mockito 5.17.0 из локального кэша</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0.227</td>
-<td><a href="starter/artifacts/unit-offline/junit.log">JUnit log</a></td>
-</tr>
-<tr>
-<td>Unit, проверка имён Surefire</td>
-<td>Surefire 3.5.2 во временном POM, те же офлайн-зависимости</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0.225</td>
-<td><a href="starter/artifacts/unit-offline/TEST-ru.mts.itmo.finalwork.UnitStudentTest.xml">JUnit XML</a></td>
-</tr>
-<tr>
-<td>CI успешный</td>
-<td>GitLab, <code>CHECK_MODE=full</code></td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td>В GitHub настроен <code>origin</code>. Job URL, SHA коммита и архив отсутствуют</td>
+<td style="text-align: right;">13.808</td>
+<td>SHA <code>44ed637a77f102b4ad39501bc84087bff67b01e6</code>. <a href="starter/artifacts/ci/full/checks-full-44ed637a77f102b4ad39501bc84087bff67b01e6.zip">Скачанный архив</a> · <a href="https://github.com/Olezha-Mazur/software_testing_final/actions/runs/49512801507">Прогон full</a></td>
 </tr>
 <tr>
 <td>CI контролируемое падение</td>
-<td>GitLab, <code>CHECK_MODE=failure</code></td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td>В GitHub настроен <code>origin</code>. Job URL, SHA коммита и архив отсутствуют</td>
+<td>GitHub Actions, <code>failure</code>, Ubuntu 24.04 x64</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">17.886</td>
+<td>SHA <code>44ed637a77f102b4ad39501bc84087bff67b01e6</code>. <a href="starter/artifacts/ci/failure/checks-failure-44ed637a77f102b4ad39501bc84087bff67b01e6.zip">Скачанный архив</a> · <a href="https://github.com/Olezha-Mazur/software_testing_final/actions/runs/49514198642">Прогон failure</a></td>
 </tr>
 </tbody>
 </table>
 <p>Правило отбора после настройки CI — smoke на PR или MR для ранней обратной связи, full при изменении расчёта, прав и схемы или инфраструктуры тестов, по ночному расписанию и перед выпуском. Владелец реакции на PR — автор изменения, на ночной или релизной проверке — ответственный за выпуск. При сбое владелец сверяет <code>summary.properties</code>, Surefire XML и Allure, выясняет причину и повторяет прогон после исправления. Гейт перед CD — успешный <code>full</code> на SHA выпуска, доступные артефакты и решение по открытым рискам. В комплекте <code>.gitlab-ci.yml</code> по умолчанию запускает <code>full</code>. Указанное правило отбора описывает предлагаемый процесс.</p>
-<p>Для контролируемого падения штатный режим выставляет <code>demo.fail=true</code>. Проверка <code>EnvironmentTest.pipelineSignal</code> ожидает <code>false</code>, <code>RunChecks</code> возвращает ненулевой код, <code>artifacts.when: always</code> настроено на загрузку файлов при падении. Подтверждением будут красный статус job, нужный testcase с <code>&lt;failure&gt;</code> в скачанном Surefire XML и отчёт Allure. Ранняя локальная попытка <code>failure</code> остановилась до тестов. Подтверждение обоих исходов CI на сдаваемом SHA пока отсутствует. Для GitHub Actions нужно согласовать замену GitLab CI, указанного в задании. <a href="https://docs.gitlab.com/ci/yaml/#artifactswhen">Настройка artifacts.when в GitLab</a></p>
-<h2 id="исследовательская-сессия--20-минут">Исследовательская сессия — 20 минут</h2>
-<p>Чартер — проверить, как UI сохраняет согласованность владельца и статуса заказа после переходов между пользователями и отмены. Подготовлены данные, последовательность действий и ожидаемые результаты. Доступность стенда подтверждена прогоном LoadProbe. Записи с фактическим началом, окончанием и наблюдениями ручной сессии пока отсутствуют. По исходному UI выделено наблюдение про устаревшие открытые детали заказа и гипотеза о порядке прихода ответов при смене пользователя. <a href="Заметки%20исследования.md">Заметки и протокол сессии</a></p>
+<p>Для контролируемого падения <code>RunChecks failure</code> выставляет <code>demo.fail=true</code>. В архиве <code>failure</code> подтверждены <code>exit=1</code>, <code>maven_exit=1</code>, <code>allure_exit=0</code> и единственное падение <code>EnvironmentTest.pipelineSignal</code> через <code>&lt;failure&gt;</code> в Surefire XML. Сообщение указывает на <code>demo.fail=true</code>. GitHub Actions сохранил Surefire и Allure после падения. В архиве <code>full</code> на том же SHA подтверждены <code>exit=0</code> и 36 успешных исполнений. Ссылки в таблице ведут на страницы обоих прогонов. Страница каждой проверки <code>checks</code> открывается из соответствующего прогона. Преподаватель согласовал GitHub Actions в качестве CI для этой работы. <a href="starter/artifacts/ci/full/checks-full-44ed637a77f102b4ad39501bc84087bff67b01e6.zip">Архив full</a> · <a href="starter/artifacts/ci/failure/checks-failure-44ed637a77f102b4ad39501bc84087bff67b01e6.zip">Архив failure</a></p>
+<h2 id="исследовательская-сессия">Исследовательская сессия</h2>
+<p>Сессия проведена 15 декабря 2026 года с 13:11 до 13:31 MSK. Среда — локальный магазин 1.0.0, Яндекс Браузер 26.11.0.2030 (64-bit). Чартер — исследовать согласованность владельца и статуса заказа после переключения пользователей и отмены. Данные — «Книга Алисы», 3 единицы, «Карандаш Бориса», 1 единица, а также пустое название и название из пробелов.</p>
+<ul>
+<li>В деталях Алисы отображались 2700 ₽ и <code>NEW</code>, в деталях Бориса — 1000 ₽ и <code>NEW</code>. При выполненных переключениях данные заказов оставались актуальными.</li>
+<li>Найдена несогласованность после отмены. Открыли детали заказа Алисы <code>18e53af9-90f0-4eae-b4cb-c3d4ce32b491</code> и нажали «Отменить» в строке. Строка сразу показала <code>CANCELLED</code>, а открытая панель сохранила <code>NEW</code>. После обновления страницы при просмотре деталей появился <code>CANCELLED</code>. Сумма и количество сохранились. Ожидание сессии — одинаковый актуальный статус в обеих видимых областях. AC-09 покрывает видимость нового статуса, которую обеспечивает строка. Обновление уже открытой панели следует согласовать отдельно.</li>
+<li>Пустое название и название из пробелов дали одинаковую видимую ошибку и JSON с <code>code=VALIDATION</code>. Для пустого названия в DevTools подтверждён HTTP 400. Новых строк после двух запросов не было.</li>
+</ul>
+<p>Ограничения — находка с деталями зафиксирована один раз. Условия сети при переключениях, отдельный HTTP-статус для пробелов и снимок экрана не сохранены. <a href="Заметки%20исследования.md">Фактический журнал и ID заказов</a></p>
 <h2 id="нагрузка">Нагрузка</h2>
 <p>Команда для работающего магазина 1.0.0 из <code>starter/</code>. <code>java tools/LoadProbe.java http://127.0.0.1:8080 100 2</code>.</p>
 <p>Профиль — до 100 GET <code>/api/orders</code> после пяти прогревочных GET. Два виртуальных пользователя используют одну учебную учётную запись Алисы, пауза после ответа 100 мс, тайм-аут запроса 3 с, измерение ограничено 30 с. Фактические RPS равны числу измеренных запросов, делённому на длительность измерения. p95 — элемент на позиции <code>ceil(0.95 × N)</code> в отсортированных длительностях всех измеренных запросов, включая ошибки. Проба считает ошибкой любой статус кроме 200, включая статус 0 при исключении клиента.</p>
@@ -337,18 +310,8 @@ table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;font-s
 </tr>
 </tbody>
 </table>
-<p>Flaky-rate по двум full не оценивался. Результаты ранней офлайн-диагностики и контрольной мутации сохранены для воспроизведения. <a href="starter/artifacts/unit-offline/junit.log">Офлайн JUnit</a> · <a href="starter/artifacts/unit-offline/discount-mutation.log">Контрольная мутация</a></p>
 <p>Накрутка покрытия — указать AC в имени теста, который проверяет один статус, и считать весь критерий закрытым. Независимая проверка — сопоставить контракт с фактическими входами и assertions, затем изменить границу <code>quantity &gt;= 3</code> на <code>quantity &gt; 3</code> в отдельной копии и сверить JUnit-вывод. Контроль выполнен. UT02 для количества 3 получил 3000 при ожидаемых 2700, пять оставшихся исполнений прошли. <a href="starter/artifacts/unit-offline/discount-mutation.log">Журнал мутации</a></p>
-<h2 id="короткие-связи-с-остальными-темами">Короткие связи с остальными темами</h2>
-<ul>
-<li><strong>BDD/ATDD, AC-06.</strong> Given у Алисы есть заказ <code>NEW</code>. When Алиса его отменяет. Then HTTP отвечает 200, ответ и строка H2 содержат <code>CANCELLED</code>, повторный запрос возвращает 409 <code>ALREADY_CANCELLED</code>. Ожидание согласуют владелец требований, разработчик и тестировщик.</li>
-<li><strong>TDD.</strong> Red — добавить ожидания 2000 для 2 и 2700 для 3. При неверном условии <code>quantity &gt; 3</code> пограничный заказ из трёх единиц даст 3000. Green — применить скидку начиная с 3. Refactor — вынести цену и процент в именованные константы и перепроверить суммы 1–5. Это план цикла для будущего изменения.</li>
-<li><strong>Mobile.</strong> На ширине 360 px кнопка отмены может оказаться за горизонтальным скроллом таблицы. Проверка — открыть на телефоне, доскроллить до действий и отменить нужную строку. Числовая клавиатура и локаль могут мешать вводу количества. Проверка — ввести <code>3</code>, затем дробное значение и проверить сумму или сообщение сервера. Устойчивый локатор — роль кнопки и имя «Отменить» внутри строки заказа.</li>
-<li><strong>Мутации.</strong> <code>&gt;= 3</code> → <code>&gt; 3</code> убирает скидку на пороге. UT02 с количеством 3 поймал подмену. <a href="starter/artifacts/unit-offline/discount-mutation.log">Журнал мутации</a></li>
-<li><strong>Property-based.</strong> На области целых <code>q ∈ [1, 5]</code> сумма должна быть положительной и строго возрастать для любых <code>q1 &lt; q2</code>. Это свойство допускает монотонный, но неверный тариф. UT01/UT02 фиксируют точные суммы.</li>
-<li><strong>ИИ.</strong> Codex использован для черновика тестов, отладки и подготовки отчёта. Условие <code>statusCode() &gt;= 200</code> пропустило бы 400 и 500. В API01 ожидаются точно 201, полное JSON-тело и 200 с тем же заказом по созданному UUID. API01 прошёл в обоих full. Независимый контроль границы скидки зафиксирован в журнале мутации. Автору следует самостоятельно воспроизвести проверки и объяснить assertions на защите.</li>
-</ul>
 <h2 id="решение">Решение</h2>
-<p><strong>Перенос выпуска до подтверждения CI и ручной сессии.</strong> Preflight прошёл, два full завершились с 36 успешными исполнениями каждый, smoke — с четырьмя. Для этих прогонов доступны Surefire и Allure. В нагрузочном профиле все 100 запросов вернули HTTP 200. Известных воспроизведённых дефектов приложения нет. Статическое наблюдение о деталях после отмены и гипотезу о смене пользователя нужно проверить в браузере.</p>
-<p>Пересмотреть решение можно после проверки обоих исходов CI на SHA сдаваемой версии и проведения ручной сессии. Остаются ограничения учебных токенов, in-memory H2, одного браузера, короткого профиля и отсутствия проверки production-конкурентности.</p>
-<footer>ИТМО · Тестирование ПО · Итоговая работа · <a href="%D0%A8%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%20%D0%BE%D1%82%D1%87%D1%91%D1%82%D0%B0.md">Markdown-исходник</a> · <a href="SHA256SUMS.txt">SHA256 файлов</a></footer></main></body></html>
+<p><strong>Выпуск с условиями.</strong> Preflight прошёл. Два локальных <code>full</code> завершились с 36 успешными исполнениями каждый, <code>smoke</code> — с четырьмя. GitHub Actions подтвердил оба ожидаемых исхода на одном коммите. В нагрузочном профиле все 100 запросов вернули HTTP 200. Ручная сессия подтвердила, что строка показывает отмену сразу, а открытая панель может сохранять прежний статус.</p>
+<p>Условие выпуска — согласовать с владельцем требований поведение уже открытой панели. Если требуется синхронное обновление, исправить расхождение и повторить целевую проверку отмены. Остаточные риски — порядок ответов при задержках сети, конкурентные операции, ограничения учебных токенов, in-memory H2 и короткого нагрузочного профиля.</p>
+<footer>ИТМО · Тестирование ПО · Итоговая работа · <a href="%D0%9E%D1%82%D1%87%D0%B5%D1%82.md">Markdown-исходник</a> · <a href="SHA256SUMS.txt">SHA256 файлов</a></footer></main></body></html>
