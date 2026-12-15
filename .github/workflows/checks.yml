@@ -1,0 +1,62 @@
+name: itmo-final checks
+run-name: ITMO checks (${{ inputs.mode || 'full' }})
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Check mode
+        required: true
+        default: full
+        type: choice
+        options: [full, failure]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: starter
+    env:
+      CHECK_MODE: ${{ inputs.mode || 'full' }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: starter/pom.xml
+
+      - name: Install Chromium and its Linux dependencies
+        run: >-
+          mvn -B -ntp test-compile exec:java
+          -Dexec.mainClass=com.microsoft.playwright.CLI
+          -Dexec.args="install --with-deps chromium"
+
+      - name: Run checks
+        id: checks
+        run: |
+          if [[ -d artifacts ]]; then
+            mv artifacts "$RUNNER_TEMP/itmo-checked-in-artifacts"
+          fi
+          java tools/RunChecks.java "$CHECK_MODE"
+
+      - name: Upload Surefire and Allure reports
+        if: ${{ !cancelled() && (steps.checks.outcome == 'success' || steps.checks.outcome == 'failure') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: checks-${{ env.CHECK_MODE }}-${{ github.sha }}
+          path: starter/artifacts/
+          if-no-files-found: error
+          retention-days: 14
