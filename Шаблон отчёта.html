@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Решение о выпуске — итоговый отчёт</title><style>
+:root{color-scheme:light;font:17px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;color:#20232a;background:#f5f6f8}
+*{box-sizing:border-box}body{margin:0;overflow-wrap:anywhere}main{max-width:1020px;margin:32px auto;padding:36px 44px;background:white;border-radius:12px}
+nav{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;border-bottom:1px solid #ddd;padding-bottom:16px;margin-bottom:28px}a{color:#b71929;text-underline-offset:3px}h1{font-size:34px;line-height:1.2}h2{font-size:25px;line-height:1.3;margin-top:1.8em}h3{line-height:1.4}p{margin:1em 0}li{margin:.5em 0}
+code{font: .9em/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}p code,li code,td code{background:#f1f3f6;padding:2px 4px}pre{background:#f1f3f6;padding:18px;border-radius:6px;overflow:auto;line-height:1.5;overflow-wrap:normal}
+table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;font-size:15px}th,td{min-width:120px;border:1px solid #d5d8de;padding:9px 12px;vertical-align:top;text-align:left}th:first-child,td:first-child{min-width:90px}th{background:#f6f7f9}blockquote{margin:24px 0;padding:8px 22px;border-left:4px solid #e30611;background:#fff6f6}.muted{color:#575e69;font-size:14px}.toc{border:1px solid #ddd;border-radius:8px;padding:12px 20px;font-size:15px}.toc ul{padding-left:22px}.toc li{margin:.2em 0}footer{margin-top:32px;border-top:1px solid #ddd;padding-top:16px;font-size:14px;color:#575e69}
+@media(max-width:650px){main{margin:0;padding:22px 18px;border-radius:0}h1{font-size:28px}nav{gap:7px 12px}}
+@media print{body,main{background:white}main{margin:0;padding:0;max-width:none}nav,.toc{display:none}pre{white-space:pre-wrap}table{display:table;font-size:10px}h2,h3{break-after:avoid}}
+</style></head><body><main><nav aria-label="Материалы итоговой работы"><a href="index.html">Материалы</a><a href="%D0%97%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5.html">Задание</a><a href="%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F.html">Спецификация</a><a href="%D0%A1%D0%B2%D1%8F%D0%B7%D1%8C%20%D1%81%20%D0%BA%D1%83%D1%80%D1%81%D0%BE%D0%BC.html">Связь с курсом</a><a href="starter/README.html">Стартовый проект</a><a href="%D0%A8%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%20%D0%BE%D1%82%D1%87%D1%91%D1%82%D0%B0.html">Шаблон отчёта</a></nav>
+<details class="toc"><summary>Содержание документа</summary><ul><li><a href="#критерии-и-риски">Критерии и риски</a></li><li><a href="#воспроизводимость-стабильность-и-регресс">Воспроизводимость, стабильность и регресс</a></li><li><a href="#исследовательская-сессия--20-минут">Исследовательская сессия — 20 минут</a></li><li><a href="#нагрузка">Нагрузка</a></li><li><a href="#три-метрики">Три метрики</a></li><li><a href="#короткие-связи-с-остальными-темами">Короткие связи с остальными темами</a></li><li><a href="#решение">Решение</a></li></ul></details>
+<h1 id="решение-о-выпуске--итоговый-отчёт">Решение о выпуске — итоговый отчёт</h1>
+<p>Автор работы — Олег (имя из локальной конфигурации Git, ФИО требует уточнения). Версия приложения — 1.0.0. Дата по локальным журналам — 14 декабря 2026 года, MSK. Локальный Git подключён к репозиторию <code>Olezha-Mazur/software_testing_final</code>. На момент обновления отчёта первый коммит ещё не создан. ZIP фиксирует локальный комплект. Исходники комплекта сверяются по <code>SHA256SUMS.txt</code>.</p>
+<p>Среда — macOS 15.7.9 arm64, Microsoft OpenJDK 21.0.8. В начальной диагностике использовался Maven 3.10.0. Параметры ОС и JDK штатных прогонов подтверждены в Surefire XML. В POM закреплены H2 2.3.232, Playwright Java 1.56.0 и Allure 2.29.0. Preflight прошёл в 23:42 MSK. <a href="starter/artifacts/preflight_1797280940225/summary.properties">Сводка</a> · <a href="starter/artifacts/preflight_1797280940225/site/allure-maven-plugin/index.html">Allure</a></p>
+<p>Рабочее время по локальным отметкам — чтение задания и диагностика начаты около 23:15, офлайн unit-прогон в 23:19, проверка мутанта и повторная диагностика в 23:20. Точного хронометража разработки нет. Штатные прогоны выполнены в 23:42–23:44, нагрузка — в 23:46 MSK. Фактических записей ручной сессии пока нет.</p>
+<h2 id="критерии-и-риски">Критерии и риски</h2>
+<table>
+<thead>
+<tr>
+<th>AC</th>
+<th>Данные и техника тест-дизайна</th>
+<th>Проверка</th>
+<th>Результат и свидетельство</th>
+<th>Непроверенное и причина</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AC-01</td>
+<td>Количество ниже диапазона 0, внутри 1–5, выше 6. Название после <code>strip</code> длины 0, 1, 80, 81. Дробь, строка, <code>null</code>, пропуски полей, пустое и битое тело</td>
+<td>UT03, API01, API02</td>
+<td>UT03 и 15 исполнений API01/API02 прошли в обоих full. Невалидные запросы оставили список заказов Алисы неизменным.</td>
+<td>Предел размера запроса и правила нормализации Unicode за пределами выбранных данных.</td>
+</tr>
+<tr>
+<td>AC-02</td>
+<td>Исчерпывающий набор количеств 1–5. Точки перехода 2 → 2000 и 3 → 2700</td>
+<td>UT01, UT02, API01</td>
+<td>Оба full подтвердили все пять сумм в unit и три контрольные суммы в HTTP.</td>
+<td>Контрольные точки HTTP — количества 1, 3 и 5.</td>
+</tr>
+<tr>
+<td>AC-03</td>
+<td>Алиса создаёт заказ с названием с пробелами по краям. Точные значения полей, канонический UUID, повторное чтение и SQL SELECT</td>
+<td>API01, DB01</td>
+<td>Оба full подтвердили ответ 201, чтение заказа и сохранённые поля в H2.</td>
+<td>Поведение при ошибках записи и перезапуске процесса.</td>
+</tr>
+<tr>
+<td>AC-04</td>
+<td>Один ID запрашивают Алиса и Борис. Отдельно неизвестный UUID. В 403 проверяются код и отсутствие данных заказа</td>
+<td>API01, API03</td>
+<td>Оба full и smoke подтвердили 200 для владельца, 403 для Бориса и 404 для неизвестного ID.</td>
+<td>Одновременные обращения из разных пользовательских сессий.</td>
+</tr>
+<tr>
+<td>AC-05</td>
+<td>По одному разному заказу у Алисы и Бориса. Точное сравнение массивов заказов обеих учётных записей</td>
+<td>API04</td>
+<td>Оба full подтвердили точный состав каждого списка.</td>
+<td>Большие списки и параллельное изменение данных.</td>
+</tr>
+<tr>
+<td>AC-06</td>
+<td>Переход NEW → CANCELLED. Чужая попытка перед отменой, повтор свершившейся отмены, отсутствующий UUID, чтение состояния и SQL SELECT</td>
+<td>API05, DB01, UI01</td>
+<td>Оба full подтвердили 200/403/404/409 и состояние H2. Smoke подтвердил отмену через UI.</td>
+<td>Одновременная отмена одной записи.</td>
+</tr>
+<tr>
+<td>AC-07</td>
+<td>Нет <code>Authorization</code> либо неизвестный токен. GET списка, POST создания, GET деталей и POST отмены</td>
+<td>API06</td>
+<td>Оба full подтвердили 401 на всех четырёх операциях для двух вариантов токена.</td>
+<td>Интеграция с реальным поставщиком идентификации за пределами учебного контракта.</td>
+</tr>
+<tr>
+<td>AC-08</td>
+<td>INSERT с quantity 0 и 6, статусом PENDING, дублирующим ID. SQLState 23513 и 23505, пустая таблица либо исходная запись после отказа</td>
+<td>DB02, DB03, DB04</td>
+<td>Оба full подтвердили SQLState 23513 и 23505 и состояние БД после отказа. В smoke подтверждены обе границы quantity.</td>
+<td>Другие СУБД и реальные миграции.</td>
+</tr>
+<tr>
+<td>AC-09</td>
+<td>Chromium. Создать заказ из 3 единиц, открыть детали, отменить. Строка меняется на <code>CANCELLED</code>, кнопка блокируется, <code>performance.timeOrigin</code> сохраняется</td>
+<td>UI01</td>
+<td>Оба full и smoke подтвердили создание, открытие деталей и обновление строки после отмены без перезагрузки.</td>
+<td>Уже открытая панель после отмены и переключение пользователя остаются целью ручной сессии.</td>
+</tr>
+<tr>
+<td>AC-10</td>
+<td>Пустое название. Ожидание реального POST и HTTP 400, точный серверный текст в <code>alert</code>, 0 строк</td>
+<td>UI02</td>
+<td>Оба full подтвердили реальный HTTP 400, видимое сообщение и отсутствие новой строки.</td>
+<td>Другие браузеры и экранный диктор.</td>
+</tr>
+</tbody>
+</table>
+<p>Свидетельства по AC — <a href="starter/artifacts/full_1797281009184/surefire-reports/">XML full 1</a> · <a href="starter/artifacts/full_1797281048305/surefire-reports/">XML full 2</a> · <a href="starter/artifacts/smoke_1797281064103/surefire-reports/">XML smoke</a>.</p>
+<p>Оценка риска — экспертная для версии 1.0.0. Шкала вероятности от 1 (низкая) до 3 (высокая), влияния от 1 (локальное) до 3 (срыв сценария, неверная сумма или нарушение изоляции). При равном произведении выше риск, затрагивающий права на данные.</p>
+<table>
+<thead>
+<tr>
+<th>Риск</th>
+<th style="text-align: right;">Вероятность</th>
+<th style="text-align: right;">Влияние</th>
+<th style="text-align: right;">Произведение</th>
+<th>Проверки и приоритет</th>
+<th>Остаточный риск</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Чужой заказ виден в деталях или списке, или доступен для отмены</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td>API03 в smoke, API04–API06 в full</td>
+<td>Поведение UI при быстром переключении пользователя, интеграция с реальной аутентификацией</td>
+</tr>
+<tr>
+<td>На границе скидки магазин выставляет неверную сумму</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td>UT01/UT02 по всем количествам, API01 и UI01 по границам</td>
+<td>Расчёты при других ценах или валюте вне контракта</td>
+</tr>
+<tr>
+<td>Плохие данные записываются при обходе сервисной валидации</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td>DB02 в smoke, DB03/DB04 в full, API02 и UT03 на входе</td>
+<td>Другая СУБД и реальные миграции схемы</td>
+</tr>
+<tr>
+<td>Отмена меняет неверную запись или даёт несогласованное состояние</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td>UI01 в smoke, API05 и DB01 в full</td>
+<td>Одновременные операции, детали уже открытого заказа</td>
+</tr>
+<tr>
+<td>Ошибка пустой формы выглядит как успешное создание</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td>UI02 в full, API02 проверяет серверный отказ</td>
+<td>Разные браузеры, мобильный экран и экранный диктор</td>
+</tr>
+</tbody>
+</table>
+<h2 id="воспроизводимость-стабильность-и-регресс">Воспроизводимость, стабильность и регресс</h2>
+<p>Команды приведены в <a href="starter/README.md">README</a>. Для тестов используют <code>java tools/RunChecks.java preflight</code>, два <code>full</code> и один <code>smoke</code>, последовательно из <code>starter/</code>. <code>RunChecks</code> вызывает Maven <code>clean</code> перед каждым тестовым запуском и сохраняет результаты в новые каталоги <code>artifacts/</code>. <code>mvn clean</code> отдельно удаляет <code>target/</code>. Allure за последний прогон открывается <code>mvn allure:serve</code>, а копия HTML каждого прогона хранится в его каталоге.</p>
+<p>На каждое исполнение API, DB и UI тест создаётся новый <code>TestSupport</code>, отдельная in-memory H2 и случайный HTTP-порт. Подготовленные SQL-запросы, результаты и JDBC-соединения закрываются в <code>try</code> с ресурсами. <code>TestSupport.close()</code> закрывает Chromium, Playwright и HTTP-клиент, останавливает сервер и закрывает якорное соединение H2. Локаторы UI ожидают состояние DOM, UI02 ожидает ответ на POST. Паузы <code>sleep</code> в UI отсутствуют. UT01/UT02 вычисляют значения без состояния, UT03 использует новый мок. Два прогона всего набора дали одинаковый список из 36 успешных исполнений без пропусков.</p>
+<p>Мок <code>OrderRepository</code> в UT03 подтверждает отсутствие обращений на невалидном вводе. Он может скрыть, например, перепутанный порядок колонок в реальном <code>INSERT</code> или отсутствие <code>CHECK</code> в схеме. DB01 читает значения прямо из H2, а DB02 пробует выполнить заведомо невалидный SQL INSERT.</p>
+<table>
+<thead>
+<tr>
+<th>Smoke-сценарий</th>
+<th>Защищаемый риск</th>
+<th>Почему этот уровень</th>
+<th>Что остаётся за пределами</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API03</td>
+<td>Выдача чужого заказа в ответе HTTP</td>
+<td>Проверяет одновременно разбор учётной записи, права, статус и JSON ошибки</td>
+<td>Список, отмена, отсутствующие токены</td>
+</tr>
+<tr>
+<td>DB02</td>
+<td>Хранилище принимает количество за границами без участия сервиса</td>
+<td>Прямой INSERT проверяет DDL и исключение JDBC</td>
+<td>Допустимые статусы, уникальность и другие движки БД</td>
+</tr>
+<tr>
+<td>UI01</td>
+<td>Пользователь не может завершить путь создания и отмены</td>
+<td>Реальный Chromium проверяет форму, видимую цену, детали и обновление состояния</td>
+<td>Ошибочная форма и варианты других браузеров</td>
+</tr>
+</tbody>
+</table>
+<p>Три выбранных сценария дают четыре исполнения из-за двух наборов данных DB02. Ниже <code>Выполнено</code> означает число реально выполненных тестов. Секунды по <code>RunChecks</code> относятся к фазе Maven <code>clean test</code>. Генерация Allure измерялась отдельным вызовом Maven.</p>
+<table>
+<thead>
+<tr>
+<th>Прогон</th>
+<th>Команда и среда</th>
+<th style="text-align: right;">Выполнено</th>
+<th style="text-align: right;">Passed</th>
+<th style="text-align: right;">Failed/Error</th>
+<th style="text-align: right;">Skipped</th>
+<th style="text-align: right;">Секунды</th>
+<th>Свидетельство</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preflight</td>
+<td><code>RunChecks preflight</code>, локально</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">20.814</td>
+<td><a href="starter/artifacts/preflight_1797280940225/summary.properties">Сводка</a> · <a href="starter/artifacts/preflight_1797280940225/surefire-reports/">Surefire</a> · <a href="starter/artifacts/preflight_1797280940225/site/allure-maven-plugin/index.html">Allure</a></td>
+</tr>
+<tr>
+<td>Full 1</td>
+<td><code>RunChecks full</code>, локально</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6.008</td>
+<td><a href="starter/artifacts/full_1797281009184/summary.properties">Сводка</a> · <a href="starter/artifacts/full_1797281009184/surefire-reports/">Surefire</a> · <a href="starter/artifacts/full_1797281009184/site/allure-maven-plugin/index.html">Allure</a></td>
+</tr>
+<tr>
+<td>Full 2</td>
+<td><code>RunChecks full</code>, локально</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5.424</td>
+<td><a href="starter/artifacts/full_1797281048305/summary.properties">Сводка</a> · <a href="starter/artifacts/full_1797281048305/surefire-reports/">Surefire</a> · <a href="starter/artifacts/full_1797281048305/site/allure-maven-plugin/index.html">Allure</a></td>
+</tr>
+<tr>
+<td>Smoke</td>
+<td><code>RunChecks smoke</code>, локально</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.420</td>
+<td><a href="starter/artifacts/smoke_1797281064103/summary.properties">Сводка</a> · <a href="starter/artifacts/smoke_1797281064103/surefire-reports/">Surefire</a> · <a href="starter/artifacts/smoke_1797281064103/site/allure-maven-plugin/index.html">Allure</a></td>
+</tr>
+<tr>
+<td>Локальная попытка <code>failure</code></td>
+<td><code>RunChecks failure</code>, локально</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.721</td>
+<td><a href="starter/artifacts/failure_1797279604093/summary.properties">Summary</a>. Сигнал теста не достигнут</td>
+</tr>
+<tr>
+<td>Unit, отдельная диагностика</td>
+<td><code>javac</code> и JUnit Platform 1.11.3, Jupiter 5.11.3 и Mockito 5.17.0 из локального кэша</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.227</td>
+<td><a href="starter/artifacts/unit-offline/junit.log">JUnit log</a></td>
+</tr>
+<tr>
+<td>Unit, проверка имён Surefire</td>
+<td>Surefire 3.5.2 во временном POM, те же офлайн-зависимости</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.225</td>
+<td><a href="starter/artifacts/unit-offline/TEST-ru.mts.itmo.finalwork.UnitStudentTest.xml">JUnit XML</a></td>
+</tr>
+<tr>
+<td>CI успешный</td>
+<td>GitLab, <code>CHECK_MODE=full</code></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td>В GitHub настроен <code>origin</code>. Job URL, SHA коммита и архив отсутствуют</td>
+</tr>
+<tr>
+<td>CI контролируемое падение</td>
+<td>GitLab, <code>CHECK_MODE=failure</code></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td>В GitHub настроен <code>origin</code>. Job URL, SHA коммита и архив отсутствуют</td>
+</tr>
+</tbody>
+</table>
+<p>Правило отбора после настройки CI — smoke на PR или MR для ранней обратной связи, full при изменении расчёта, прав и схемы или инфраструктуры тестов, по ночному расписанию и перед выпуском. Владелец реакции на PR — автор изменения, на ночной или релизной проверке — ответственный за выпуск. При сбое владелец сверяет <code>summary.properties</code>, Surefire XML и Allure, выясняет причину и повторяет прогон после исправления. Гейт перед CD — успешный <code>full</code> на SHA выпуска, доступные артефакты и решение по открытым рискам. В комплекте <code>.gitlab-ci.yml</code> по умолчанию запускает <code>full</code>. Указанное правило отбора описывает предлагаемый процесс.</p>
+<p>Для контролируемого падения штатный режим выставляет <code>demo.fail=true</code>. Проверка <code>EnvironmentTest.pipelineSignal</code> ожидает <code>false</code>, <code>RunChecks</code> возвращает ненулевой код, <code>artifacts.when: always</code> настроено на загрузку файлов при падении. Подтверждением будут красный статус job, нужный testcase с <code>&lt;failure&gt;</code> в скачанном Surefire XML и отчёт Allure. Ранняя локальная попытка <code>failure</code> остановилась до тестов. Подтверждение обоих исходов CI на сдаваемом SHA пока отсутствует. Для GitHub Actions нужно согласовать замену GitLab CI, указанного в задании. <a href="https://docs.gitlab.com/ci/yaml/#artifactswhen">Настройка artifacts.when в GitLab</a></p>
+<h2 id="исследовательская-сессия--20-минут">Исследовательская сессия — 20 минут</h2>
+<p>Чартер — проверить, как UI сохраняет согласованность владельца и статуса заказа после переходов между пользователями и отмены. Подготовлены данные, последовательность действий и ожидаемые результаты. Доступность стенда подтверждена прогоном LoadProbe. Записи с фактическим началом, окончанием и наблюдениями ручной сессии пока отсутствуют. По исходному UI выделено наблюдение про устаревшие открытые детали заказа и гипотеза о порядке прихода ответов при смене пользователя. <a href="Заметки%20исследования.md">Заметки и протокол сессии</a></p>
+<h2 id="нагрузка">Нагрузка</h2>
+<p>Команда для работающего магазина 1.0.0 из <code>starter/</code>. <code>java tools/LoadProbe.java http://127.0.0.1:8080 100 2</code>.</p>
+<p>Профиль — до 100 GET <code>/api/orders</code> после пяти прогревочных GET. Два виртуальных пользователя используют одну учебную учётную запись Алисы, пауза после ответа 100 мс, тайм-аут запроса 3 с, измерение ограничено 30 с. Фактические RPS равны числу измеренных запросов, делённому на длительность измерения. p95 — элемент на позиции <code>ceil(0.95 × N)</code> в отсортированных длительностях всех измеренных запросов, включая ошибки. Проба считает ошибкой любой статус кроме 200, включая статус 0 при исключении клиента.</p>
+<p>В локальном прогоне на двух виртуальных пользователях выполнено 100 измеренных запросов за 5,378 с. Все вернули HTTP 200. Фактическая скорость — 18,594 RPS, p95 — 6,224 мс, доля ошибок — 0%. CSV содержит 100 строк данных. Пять прогревочных запросов исключены. Это результат короткого чтения списка заказов при данном темпе и состоянии данных. Ёмкость стенда, скорость записи и поведение под длительной нагрузкой требуют отдельных экспериментов. <a href="starter/artifacts/load_1797281175612/requests.csv">CSV</a> · <a href="starter/artifacts/load_1797281175612/summary.properties">Сводка</a></p>
+<h2 id="три-метрики">Три метрики</h2>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Источник и период</th>
+<th>Формула и числа</th>
+<th>Результат</th>
+<th>Ограничение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Покрытие AC прошедшими сценариями</td>
+<td>Спецификация, трассировка и XML двух full</td>
+<td>AC с хотя бы одной связанной прошедшей проверкой / все AC = 10 / 10</td>
+<td>100%</td>
+<td>Учитывает наличие выполненной проверки, глубина по каждому критерию видна в трассировке</td>
+</tr>
+<tr>
+<td>Длительность smoke относительно full</td>
+<td>Сводки трёх успешных прогонов, 23:43–23:44</td>
+<td>Среднее full = (6,008 + 5,424) / 2 = 5,716 с. Smoke / среднее full = 4,420 / 5,716</td>
+<td>77,3%. Smoke короче на 1,296 с</td>
+<td>Всего два full и один smoke. Замер включает Maven clean, компиляцию и запуск браузера. Генерация Allure выполняется отдельно</td>
+</tr>
+<tr>
+<td>Доля ошибок нагрузки</td>
+<td>CSV LoadProbe, 23:46</td>
+<td>Число запросов со статусом, отличным от 200, / измеренные запросы = 0 / 100</td>
+<td>0%</td>
+<td>Один короткий профиль чтения под двумя виртуальными пользователями. Результат ограничен этим стендом и измеренным интервалом</td>
+</tr>
+</tbody>
+</table>
+<p>Flaky-rate по двум full не оценивался. Результаты ранней офлайн-диагностики и контрольной мутации сохранены для воспроизведения. <a href="starter/artifacts/unit-offline/junit.log">Офлайн JUnit</a> · <a href="starter/artifacts/unit-offline/discount-mutation.log">Контрольная мутация</a></p>
+<p>Накрутка покрытия — указать AC в имени теста, который проверяет один статус, и считать весь критерий закрытым. Независимая проверка — сопоставить контракт с фактическими входами и assertions, затем изменить границу <code>quantity &gt;= 3</code> на <code>quantity &gt; 3</code> в отдельной копии и сверить JUnit-вывод. Контроль выполнен. UT02 для количества 3 получил 3000 при ожидаемых 2700, пять оставшихся исполнений прошли. <a href="starter/artifacts/unit-offline/discount-mutation.log">Журнал мутации</a></p>
+<h2 id="короткие-связи-с-остальными-темами">Короткие связи с остальными темами</h2>
+<ul>
+<li><strong>BDD/ATDD, AC-06.</strong> Given у Алисы есть заказ <code>NEW</code>. When Алиса его отменяет. Then HTTP отвечает 200, ответ и строка H2 содержат <code>CANCELLED</code>, повторный запрос возвращает 409 <code>ALREADY_CANCELLED</code>. Ожидание согласуют владелец требований, разработчик и тестировщик.</li>
+<li><strong>TDD.</strong> Red — добавить ожидания 2000 для 2 и 2700 для 3. При неверном условии <code>quantity &gt; 3</code> пограничный заказ из трёх единиц даст 3000. Green — применить скидку начиная с 3. Refactor — вынести цену и процент в именованные константы и перепроверить суммы 1–5. Это план цикла для будущего изменения.</li>
+<li><strong>Mobile.</strong> На ширине 360 px кнопка отмены может оказаться за горизонтальным скроллом таблицы. Проверка — открыть на телефоне, доскроллить до действий и отменить нужную строку. Числовая клавиатура и локаль могут мешать вводу количества. Проверка — ввести <code>3</code>, затем дробное значение и проверить сумму или сообщение сервера. Устойчивый локатор — роль кнопки и имя «Отменить» внутри строки заказа.</li>
+<li><strong>Мутации.</strong> <code>&gt;= 3</code> → <code>&gt; 3</code> убирает скидку на пороге. UT02 с количеством 3 поймал подмену. <a href="starter/artifacts/unit-offline/discount-mutation.log">Журнал мутации</a></li>
+<li><strong>Property-based.</strong> На области целых <code>q ∈ [1, 5]</code> сумма должна быть положительной и строго возрастать для любых <code>q1 &lt; q2</code>. Это свойство допускает монотонный, но неверный тариф. UT01/UT02 фиксируют точные суммы.</li>
+<li><strong>ИИ.</strong> Codex использован для черновика тестов, отладки и подготовки отчёта. Условие <code>statusCode() &gt;= 200</code> пропустило бы 400 и 500. В API01 ожидаются точно 201, полное JSON-тело и 200 с тем же заказом по созданному UUID. API01 прошёл в обоих full. Независимый контроль границы скидки зафиксирован в журнале мутации. Автору следует самостоятельно воспроизвести проверки и объяснить assertions на защите.</li>
+</ul>
+<h2 id="решение">Решение</h2>
+<p><strong>Перенос выпуска до подтверждения CI и ручной сессии.</strong> Preflight прошёл, два full завершились с 36 успешными исполнениями каждый, smoke — с четырьмя. Для этих прогонов доступны Surefire и Allure. В нагрузочном профиле все 100 запросов вернули HTTP 200. Известных воспроизведённых дефектов приложения нет. Статическое наблюдение о деталях после отмены и гипотезу о смене пользователя нужно проверить в браузере.</p>
+<p>Пересмотреть решение можно после проверки обоих исходов CI на SHA сдаваемой версии и проведения ручной сессии. Остаются ограничения учебных токенов, in-memory H2, одного браузера, короткого профиля и отсутствия проверки production-конкурентности.</p>
+<footer>ИТМО · Тестирование ПО · Итоговая работа · <a href="%D0%A8%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%20%D0%BE%D1%82%D1%87%D1%91%D1%82%D0%B0.md">Markdown-исходник</a> · <a href="SHA256SUMS.txt">SHA256 файлов</a></footer></main></body></html>

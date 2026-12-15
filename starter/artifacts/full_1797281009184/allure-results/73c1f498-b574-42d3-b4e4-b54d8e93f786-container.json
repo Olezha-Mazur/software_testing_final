@@ -1,0 +1,1 @@
+{"uuid":"73c1f498-b574-42d3-b4e4-b54d8e93f786","name":"DB02: CHECK блокирует INSERT с количеством за пределами 1–5","children":["6f8e99bf-7eed-4f05-90fd-8c6cac1c9f1c","a501d71c-2bd5-4bcf-9905-35c2d2c624eb"],"befores":[],"afters":[],"start":1797281015124,"stop":1797281015135}

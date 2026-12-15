@@ -1,0 +1,51 @@
+[INFO] Scanning for projects...
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org: nodename nor servname provided, or not known
+[WARNING] Failed to retrieve plugin descriptor for io.qameta.allure:allure-maven:2.15.2: Plugin io.qameta.allure:allure-maven:2.15.2 or one of its dependencies could not be resolved:
+	The following artifacts could not be resolved: io.qameta.allure:allure-maven:pom:2.15.2 (absent): Could not transfer artifact io.qameta.allure:allure-maven:pom:2.15.2 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+
+[WARNING] Failed to retrieve plugin descriptor for org.apache.maven.plugins:maven-compiler-plugin:3.13.0: Plugin org.apache.maven.plugins:maven-compiler-plugin:3.13.0 or one of its dependencies could not be resolved:
+	The following artifacts could not be resolved: org.apache.maven.plugins:maven-compiler-plugin:pom:3.13.0 (absent): Could not transfer artifact org.apache.maven.plugins:maven-compiler-plugin:pom:3.13.0 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+
+[WARNING] Failed to retrieve plugin descriptor for org.apache.maven.plugins:maven-surefire-plugin:3.5.2: Plugin org.apache.maven.plugins:maven-surefire-plugin:3.5.2 or one of its dependencies could not be resolved:
+	The following artifacts could not be resolved: org.apache.maven.plugins:maven-surefire-plugin:pom:3.5.2 (absent): Could not transfer artifact org.apache.maven.plugins:maven-surefire-plugin:pom:3.5.2 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+
+[WARNING] Failed to retrieve plugin descriptor for org.codehaus.mojo:exec-maven-plugin:3.5.0: Plugin org.codehaus.mojo:exec-maven-plugin:3.5.0 or one of its dependencies could not be resolved:
+	The following artifacts could not be resolved: org.codehaus.mojo:exec-maven-plugin:pom:3.5.0 (absent): Could not transfer artifact org.codehaus.mojo:exec-maven-plugin:pom:3.5.0 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+
+[WARNING] Failed to retrieve plugin descriptor for org.apache.maven.plugins:maven-clean-plugin:3.5.0: Plugin org.apache.maven.plugins:maven-clean-plugin:3.5.0 or one of its dependencies could not be resolved:
+	The following artifacts could not be resolved: org.apache.maven.plugins:maven-clean-plugin:pom:3.5.0 (absent): Could not transfer artifact org.apache.maven.plugins:maven-clean-plugin:pom:3.5.0 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+
+[WARNING] Failed to retrieve plugin descriptor for org.apache.maven.plugins:maven-resources-plugin:3.5.0: Plugin org.apache.maven.plugins:maven-resources-plugin:3.5.0 or one of its dependencies could not be resolved:
+	The following artifacts could not be resolved: org.apache.maven.plugins:maven-resources-plugin:pom:3.5.0 (absent): Could not transfer artifact org.apache.maven.plugins:maven-resources-plugin:pom:3.5.0 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+
+[WARNING] Failed to retrieve plugin descriptor for org.apache.maven.plugins:maven-jar-plugin:3.5.1: Plugin org.apache.maven.plugins:maven-jar-plugin:3.5.1 or one of its dependencies could not be resolved:
+	The following artifacts could not be resolved: org.apache.maven.plugins:maven-jar-plugin:pom:3.5.1 (absent): Could not transfer artifact org.apache.maven.plugins:maven-jar-plugin:pom:3.5.1 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+
+[WARNING] Failed to retrieve plugin descriptor for org.apache.maven.plugins:maven-install-plugin:3.2.0: Plugin org.apache.maven.plugins:maven-install-plugin:3.2.0 or one of its dependencies could not be resolved:
+	The following artifacts could not be resolved: org.apache.maven.plugins:maven-install-plugin:pom:3.2.0 (absent): Could not transfer artifact org.apache.maven.plugins:maven-install-plugin:pom:3.2.0 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+
+[WARNING] Failed to retrieve plugin descriptor for org.apache.maven.plugins:maven-deploy-plugin:3.2.0: Plugin org.apache.maven.plugins:maven-deploy-plugin:3.2.0 or one of its dependencies could not be resolved:
+	The following artifacts could not be resolved: org.apache.maven.plugins:maven-deploy-plugin:pom:3.2.0 (absent): Could not transfer artifact org.apache.maven.plugins:maven-deploy-plugin:pom:3.2.0 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+
+[WARNING] Failed to retrieve plugin descriptor for org.apache.maven.plugins:maven-site-plugin:3.22.0: Plugin org.apache.maven.plugins:maven-site-plugin:3.22.0 or one of its dependencies could not be resolved:
+	The following artifacts could not be resolved: org.apache.maven.plugins:maven-site-plugin:pom:3.22.0 (absent): Could not transfer artifact org.apache.maven.plugins:maven-site-plugin:pom:3.22.0 from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+
+[WARNING] Could not transfer metadata io.qameta.allure/maven-metadata.xml from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+[WARNING] Could not transfer metadata org.apache.maven.plugins/maven-metadata.xml from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+[WARNING] Could not transfer metadata org.codehaus.mojo/maven-metadata.xml from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+[WARNING] io.qameta.allure/maven-metadata.xml failed to transfer from https://repo.maven.apache.org/maven2 during a previous attempt. This failure was cached in the local repository and resolution will not be reattempted until the update interval of central has elapsed or updates are forced. Original error: Could not transfer metadata io.qameta.allure/maven-metadata.xml from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+[WARNING] org.apache.maven.plugins/maven-metadata.xml failed to transfer from https://repo.maven.apache.org/maven2 during a previous attempt. This failure was cached in the local repository and resolution will not be reattempted until the update interval of central has elapsed or updates are forced. Original error: Could not transfer metadata org.apache.maven.plugins/maven-metadata.xml from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+[WARNING] org.codehaus.mojo/maven-metadata.xml failed to transfer from https://repo.maven.apache.org/maven2 during a previous attempt. This failure was cached in the local repository and resolution will not be reattempted until the update interval of central has elapsed or updates are forced. Original error: Could not transfer metadata org.codehaus.mojo/maven-metadata.xml from/to central (https://repo.maven.apache.org/maven2): repo.maven.apache.org
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.165 s
+[INFO] Finished at: 2026-12-14T23:20:05+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] No plugin found for prefix 'allure' in the current project and in the plugin groups [io.qameta.allure, org.apache.maven.plugins, org.codehaus.mojo] available from the repositories [local (/Users/ollmaz/Projects/testing_po/itmo-final/starter/.m2/repository), central (https://repo.maven.apache.org/maven2)] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/NoPluginFoundForPrefixException

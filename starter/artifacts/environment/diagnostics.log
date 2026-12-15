@@ -1,0 +1,13 @@
+2026-12-14T23:20:24+03:00
+ProductName:		macOS
+ProductVersion:		15.7.9
+BuildVersion:		24G830
+Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)
+Maven home: /opt/homebrew/Cellar/maven/3.10.0/libexec
+Java version: 21.0.8, vendor: Microsoft, runtime: /Users/ollmaz/Library/Java/JavaVirtualMachines/ms-21.0.8/Contents/Home
+Default locale: ru_RU, platform encoding: UTF-8, time zone: Europe/Moscow
+OS name: "mac os x", version: "15.7.9", arch: "aarch64", family: "mac"
+curl: (6) Could not resolve host: repo.maven.apache.org
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+PermissionError: [Errno 1] Operation not permitted

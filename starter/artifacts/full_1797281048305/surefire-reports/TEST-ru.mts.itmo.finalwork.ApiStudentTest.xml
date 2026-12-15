@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="ru.mts.itmo.finalwork.ApiStudentTest" time="0.187" tests="20" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/Users/ollmaz/Projects/testing_po/itmo-final/starter/target/test-classes:/Users/ollmaz/Projects/testing_po/itmo-final/starter/target/classes:/Users/ollmaz/.m2/repository/com/h2database/h2/2.3.232/h2-2.3.232.jar:/Users/ollmaz/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.18.2/jackson-databind-2.18.2.jar:/Users/ollmaz/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.18.2/jackson-annotations-2.18.2.jar:/Users/ollmaz/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.18.2/jackson-core-2.18.2.jar:/Users/ollmaz/.m2/repository/org/junit/jupiter/junit-jupiter/5.11.4/junit-jupiter-5.11.4.jar:/Users/ollmaz/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.11.4/junit-jupiter-api-5.11.4.jar:/Users/ollmaz/.m2/repository/org/junit/platform/junit-platform-commons/1.11.4/junit-platform-commons-1.11.4.jar:/Users/ollmaz/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/ollmaz/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.11.4/junit-jupiter-params-5.11.4.jar:/Users/ollmaz/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.11.4/junit-jupiter-engine-5.11.4.jar:/Users/ollmaz/.m2/repository/org/junit/platform/junit-platform-engine/1.11.4/junit-platform-engine-1.11.4.jar:/Users/ollmaz/.m2/repository/org/mockito/mockito-junit-jupiter/5.14.2/mockito-junit-jupiter-5.14.2.jar:/Users/ollmaz/.m2/repository/org/mockito/mockito-core/5.14.2/mockito-core-5.14.2.jar:/Users/ollmaz/.m2/repository/net/bytebuddy/byte-buddy/1.15.4/byte-buddy-1.15.4.jar:/Users/ollmaz/.m2/repository/net/bytebuddy/byte-buddy-agent/1.15.4/byte-buddy-agent-1.15.4.jar:/Users/ollmaz/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/Users/ollmaz/.m2/repository/com/microsoft/playwright/playwright/1.56.0/playwright-1.56.0.jar:/Users/ollmaz/.m2/repository/com/google/code/gson/gson/2.13.2/gson-2.13.2.jar:/Users/ollmaz/.m2/repository/com/google/errorprone/error_prone_annotations/2.41.0/error_prone_annotations-2.41.0.jar:/Users/ollmaz/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/ollmaz/.m2/repository/com/microsoft/playwright/driver/1.56.0/driver-1.56.0.jar:/Users/ollmaz/.m2/repository/com/microsoft/playwright/driver-bundle/1.56.0/driver-bundle-1.56.0.jar:/Users/ollmaz/.m2/repository/io/qameta/allure/allure-junit5/2.29.0/allure-junit5-2.29.0.jar:/Users/ollmaz/.m2/repository/io/qameta/allure/allure-junit-platform/2.29.0/allure-junit-platform-2.29.0.jar:/Users/ollmaz/.m2/repository/io/qameta/allure/allure-java-commons/2.29.0/allure-java-commons-2.29.0.jar:/Users/ollmaz/.m2/repository/org/slf4j/slf4j-api/2.0.13/slf4j-api-2.0.13.jar:/Users/ollmaz/.m2/repository/io/qameta/allure/allure-model/2.29.0/allure-model-2.29.0.jar:/Users/ollmaz/.m2/repository/org/junit/platform/junit-platform-launcher/1.10.3/junit-platform-launcher-1.10.3.jar:/Users/ollmaz/.m2/repository/io/qameta/allure/allure-test-filter/2.29.0/allure-test-filter-2.29.0.jar:"/>
+    <property name="java.vm.vendor" value="Microsoft"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://www.microsoft.com"/>
+    <property name="user.timezone" value="Europe/Moscow"/>
+    <property name="os.name" value="Mac OS X"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="RU"/>
+    <property name="sun.boot.library.path" value="/Users/ollmaz/Library/Java/JavaVirtualMachines/ms-21.0.8/Contents/Home/lib"/>
+    <property name="sun.java.command" value="/Users/ollmaz/Projects/testing_po/itmo-final/starter/target/surefire/surefirebooter-20261214234409974_3.jar /Users/ollmaz/Projects/testing_po/itmo-final/starter/target/surefire 2026-12-14T23-44-09_939-jvmRun1 surefire-20261214234409974_1tmp surefire_0-20261214234409974_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/Users/ollmaz/Projects/testing_po/itmo-final/starter/target/test-classes:/Users/ollmaz/Projects/testing_po/itmo-final/starter/target/classes:/Users/ollmaz/.m2/repository/com/h2database/h2/2.3.232/h2-2.3.232.jar:/Users/ollmaz/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.18.2/jackson-databind-2.18.2.jar:/Users/ollmaz/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.18.2/jackson-annotations-2.18.2.jar:/Users/ollmaz/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.18.2/jackson-core-2.18.2.jar:/Users/ollmaz/.m2/repository/org/junit/jupiter/junit-jupiter/5.11.4/junit-jupiter-5.11.4.jar:/Users/ollmaz/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.11.4/junit-jupiter-api-5.11.4.jar:/Users/ollmaz/.m2/repository/org/junit/platform/junit-platform-commons/1.11.4/junit-platform-commons-1.11.4.jar:/Users/ollmaz/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/ollmaz/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.11.4/junit-jupiter-params-5.11.4.jar:/Users/ollmaz/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.11.4/junit-jupiter-engine-5.11.4.jar:/Users/ollmaz/.m2/repository/org/junit/platform/junit-platform-engine/1.11.4/junit-platform-engine-1.11.4.jar:/Users/ollmaz/.m2/repository/org/mockito/mockito-junit-jupiter/5.14.2/mockito-junit-jupiter-5.14.2.jar:/Users/ollmaz/.m2/repository/org/mockito/mockito-core/5.14.2/mockito-core-5.14.2.jar:/Users/ollmaz/.m2/repository/net/bytebuddy/byte-buddy/1.15.4/byte-buddy-1.15.4.jar:/Users/ollmaz/.m2/repository/net/bytebuddy/byte-buddy-agent/1.15.4/byte-buddy-agent-1.15.4.jar:/Users/ollmaz/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/Users/ollmaz/.m2/repository/com/microsoft/playwright/playwright/1.56.0/playwright-1.56.0.jar:/Users/ollmaz/.m2/repository/com/google/code/gson/gson/2.13.2/gson-2.13.2.jar:/Users/ollmaz/.m2/repository/com/google/errorprone/error_prone_annotations/2.41.0/error_prone_annotations-2.41.0.jar:/Users/ollmaz/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/ollmaz/.m2/repository/com/microsoft/playwright/driver/1.56.0/driver-1.56.0.jar:/Users/ollmaz/.m2/repository/com/microsoft/playwright/driver-bundle/1.56.0/driver-bundle-1.56.0.jar:/Users/ollmaz/.m2/repository/io/qameta/allure/allure-junit5/2.29.0/allure-junit5-2.29.0.jar:/Users/ollmaz/.m2/repository/io/qameta/allure/allure-junit-platform/2.29.0/allure-junit-platform-2.29.0.jar:/Users/ollmaz/.m2/repository/io/qameta/allure/allure-java-commons/2.29.0/allure-java-commons-2.29.0.jar:/Users/ollmaz/.m2/repository/org/slf4j/slf4j-api/2.0.13/slf4j-api-2.0.13.jar:/Users/ollmaz/.m2/repository/io/qameta/allure/allure-model/2.29.0/allure-model-2.29.0.jar:/Users/ollmaz/.m2/repository/org/junit/platform/junit-platform-launcher/1.10.3/junit-platform-launcher-1.10.3.jar:/Users/ollmaz/.m2/repository/io/qameta/allure/allure-test-filter/2.29.0/allure-test-filter-2.29.0.jar:"/>
+    <property name="allure.results.directory" value="/Users/ollmaz/Projects/testing_po/itmo-final/starter/target/allure-results"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/Users/ollmaz"/>
+    <property name="user.language" value="ru"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-07-15"/>
+    <property name="java.home" value="/Users/ollmaz/Library/Java/JavaVirtualMachines/ms-21.0.8/Contents/Home"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/Users/ollmaz/Projects/testing_po/itmo-final/starter"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="apple.awt.application.name" value="ForkedBooter"/>
+    <property name="surefire.real.class.path" value="/Users/ollmaz/Projects/testing_po/itmo-final/starter/target/surefire/surefirebooter-20261214234409974_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.8+9-LTS"/>
+    <property name="user.name" value="ollmaz"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="15.7.9"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Microsoft-11933201"/>
+    <property name="localRepository" value="/Users/ollmaz/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/microsoft/openjdk/issues"/>
+    <property name="java.io.tmpdir" value="/var/folders/r3/w5g1ntrx4v7g7dkmjq4blx4r0000gn/T/"/>
+    <property name="java.version" value="21.0.8"/>
+    <property name="user.dir" value="/Users/ollmaz/Projects/testing_po/itmo-final/starter"/>
+    <property name="os.arch" value="aarch64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="demo.fail" value="false"/>
+    <property name="java.library.path" value="/Users/ollmaz/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Microsoft"/>
+    <property name="java.vm.version" value="21.0.8+9-LTS"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeBig"/>
+    <property name="java.class.version" value="65.0"/>
+  </properties>
+  <testcase name="API03_anotherUserCannotRead" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.032"/>
+  <testcase name="API06_orderEndpointsRequireToken(String)[1]" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.011"/>
+  <testcase name="API06_orderEndpointsRequireToken(String)[2]" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.008"/>
+  <testcase name="API02_invalidQuantityIsRejected(String, String)[1]" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.009"/>
+  <testcase name="API02_invalidQuantityIsRejected(String, String)[2]" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.006"/>
+  <testcase name="API02_invalidQuantityIsRejected(String, String)[3]" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.006"/>
+  <testcase name="API02_invalidQuantityIsRejected(String, String)[4]" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.005"/>
+  <testcase name="API02_invalidQuantityIsRejected(String, String)[5]" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.006"/>
+  <testcase name="API02_invalidQuantityIsRejected(String, String)[6]" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.005"/>
+  <testcase name="API02_invalidQuantityIsRejected(String, String)[7]" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.005"/>
+  <testcase name="API02_invalidQuantityIsRejected(String, String)[8]" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.005"/>
+  <testcase name="API02_invalidQuantityIsRejected(String, String)[9]" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.005"/>
+  <testcase name="API02_invalidQuantityIsRejected(String, String)[10]" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.005"/>
+  <testcase name="API02_invalidQuantityIsRejected(String, String)[11]" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.005"/>
+  <testcase name="API02_invalidQuantityIsRejected(String, String)[12]" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.005"/>
+  <testcase name="API01_createOrderOverHttp(String, String, int, int)[1]" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.006"/>
+  <testcase name="API01_createOrderOverHttp(String, String, int, int)[2]" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.004"/>
+  <testcase name="API01_createOrderOverHttp(String, String, int, int)[3]" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.004"/>
+  <testcase name="API04_listIsScopedToOwner" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.006"/>
+  <testcase name="API05_cancelEnforcesOwnerAndState" classname="ru.mts.itmo.finalwork.ApiStudentTest" time="0.009"/>
+</testsuite>

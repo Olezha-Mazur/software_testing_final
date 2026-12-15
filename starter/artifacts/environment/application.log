@@ -1,0 +1,10 @@
+2026-12-14T23:20:41+03:00
+Note: src/main/java/ru/mts/itmo/finalwork/App.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Exception in thread "main" java.sql.SQLException: No suitable driver found for jdbc:h2:mem:workshop
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:708)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:253)
+	at ru.mts.itmo.finalwork.Database.<init>(Database.java:10)
+	at ru.mts.itmo.finalwork.App.<init>(App.java:18)
+	at ru.mts.itmo.finalwork.App.main(App.java:78)
+startup_exit=1

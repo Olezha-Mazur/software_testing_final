@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Одна работа — все темы курса</title><style>
+:root{color-scheme:light;font:17px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;color:#20232a;background:#f5f6f8}
+*{box-sizing:border-box}body{margin:0;overflow-wrap:anywhere}main{max-width:1020px;margin:32px auto;padding:36px 44px;background:white;border-radius:12px}
+nav{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;border-bottom:1px solid #ddd;padding-bottom:16px;margin-bottom:28px}a{color:#b71929;text-underline-offset:3px}h1{font-size:34px;line-height:1.2}h2{font-size:25px;line-height:1.3;margin-top:1.8em}h3{line-height:1.4}p{margin:1em 0}li{margin:.5em 0}
+code{font: .9em/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}p code,li code,td code{background:#f1f3f6;padding:2px 4px}pre{background:#f1f3f6;padding:18px;border-radius:6px;overflow:auto;line-height:1.5;overflow-wrap:normal}
+table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;font-size:15px}th,td{min-width:120px;border:1px solid #d5d8de;padding:9px 12px;vertical-align:top;text-align:left}th:first-child,td:first-child{min-width:90px}th{background:#f6f7f9}blockquote{margin:24px 0;padding:8px 22px;border-left:4px solid #e30611;background:#fff6f6}.muted{color:#575e69;font-size:14px}.toc{border:1px solid #ddd;border-radius:8px;padding:12px 20px;font-size:15px}.toc ul{padding-left:22px}.toc li{margin:.2em 0}footer{margin-top:32px;border-top:1px solid #ddd;padding-top:16px;font-size:14px;color:#575e69}
+@media(max-width:650px){main{margin:0;padding:22px 18px;border-radius:0}h1{font-size:28px}nav{gap:7px 12px}}
+@media print{body,main{background:white}main{margin:0;padding:0;max-width:none}nav,.toc{display:none}pre{white-space:pre-wrap}table{display:table;font-size:10px}h2,h3{break-after:avoid}}
+</style></head><body><main><nav aria-label="Материалы итоговой работы"><a href="index.html">Материалы</a><a href="%D0%97%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5.html">Задание</a><a href="%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F.html">Спецификация</a><a href="%D0%A1%D0%B2%D1%8F%D0%B7%D1%8C%20%D1%81%20%D0%BA%D1%83%D1%80%D1%81%D0%BE%D0%BC.html">Связь с курсом</a><a href="starter/README.html">Стартовый проект</a><a href="%D0%A8%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%20%D0%BE%D1%82%D1%87%D1%91%D1%82%D0%B0.html">Шаблон отчёта</a></nav><h1 id="_1">Одна работа — все темы курса</h1>
+<p>Все артефакты относятся к одному приложению и трём сценариям. Таблица задаёт,
+куда переносится навык с занятия; короткие ответы помещаются в один итоговый
+отчёт и уже входят в 440 минут. Для тем второго преподавателя указаны названия
+блоков программы, без неподтверждённых номеров занятий.</p>
+<table>
+<thead>
+<tr>
+<th>Тема</th>
+<th>Обязательный вклад в итоговую работу</th>
+<th>Где показать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01–02. Тест-дизайн</td>
+<td>Классы количества «ниже/внутри/выше», границы 0/1/5/6 и 2/3; пять рисков</td>
+<td>Таблица AC и рисков</td>
+</tr>
+<tr>
+<td>03–04. Модульное, JUnit 5</td>
+<td>UT01–UT03, lifecycle ресурсов, параметризация UT02 допустима</td>
+<td>UnitStudentTest</td>
+</tr>
+<tr>
+<td>API</td>
+<td>HTTP 201/400/403, содержимое ответа и последствия</td>
+<td>API01–API03</td>
+</tr>
+<tr>
+<td>Web UI</td>
+<td>Реальный Chromium, устойчивые локаторы/ожидания, создание+отмена и ошибка</td>
+<td>UI01–UI02</td>
+</tr>
+<tr>
+<td>09–10. БД</td>
+<td>Состояние через SELECT и CHECK через ошибочный прямой INSERT</td>
+<td>DB01–DB02</td>
+</tr>
+<tr>
+<td>CI/CD</td>
+<td>Один набор команд для runner, два исхода и сохранение результатов; CD объяснить как следующий гейт, деплой не требуется</td>
+<td>CI-артефакты и одна строка в отчёте</td>
+</tr>
+<tr>
+<td>13–14. Моки</td>
+<td>Изолировать OrderRepository, доказать отсутствие записи при ошибке; назвать скрываемую моками проблему</td>
+<td>UT03 и отчёт</td>
+</tr>
+<tr>
+<td>Нагрузочное</td>
+<td>Короткий ограниченный профиль, исходные длительности, RPS/p95/ошибки</td>
+<td>LoadProbe и CSV</td>
+</tr>
+<tr>
+<td>17–18. TDD/ATDD/BDD/SDD</td>
+<td>SDD: AC→тест→результат; один AC в Given–When–Then (BDD/ATDD); описать red–green–refactor на границе скидки</td>
+<td>Трассировка и 3–4 предложения. Это план цикла, не доказательство выполненной TDD-разработки</td>
+</tr>
+<tr>
+<td>19–20. Исследовательское</td>
+<td>Чартер, 20 минут и остаточный риск по тому же приложению</td>
+<td>Записи сессии</td>
+</tr>
+<tr>
+<td>21–22. Стратегия и метрики</td>
+<td>Пять рисков, три метрики, способ накрутки и обоснование выпуска</td>
+<td>Отчёт</td>
+</tr>
+<tr>
+<td>23–24. Стабильность</td>
+<td>Новая БД/порт на тест, закрытие ресурсов, два полных прогона, отсутствие sleep в UI</td>
+<td>Код и результаты</td>
+</tr>
+<tr>
+<td>25–26. Мобильное</td>
+<td>Назвать два риска переноса сценария на телефон и способ проверки, выбрать устойчивый локатор</td>
+<td>Две короткие строки в отчёте; Appium не устанавливается</td>
+</tr>
+<tr>
+<td>27–28. Регресс</td>
+<td>Три smoke-сценария, full/smoke, решение что на PR/по расписанию/перед релизом</td>
+<td>Раздел отбора, измерений и CI-правила</td>
+</tr>
+<tr>
+<td>29–30. ИИ, PIT, property-based</td>
+<td>Один мутант и тест, который его поймает; одно свойство с областью входов; одна проверка качества сгенерированного теста</td>
+<td>Три короткие строки в отчёте; PIT/jqwik и внешняя модель необязательны</td>
+</tr>
+</tbody>
+</table>
+<p>Пример слабого AI-черновика для анализа без внешней модели:
+<code>assertTrue(response.statusCode() &gt;= 200);</code> Объясните, какие ошибочные ответы он
+пропускает и чем дополнить проверку. Если использовали ИИ, укажите задачу,
+обнаруженную ошибку/проверку и самостоятельно объясните итоговый код.</p>
+<p>Из прежних работ переиспользуется собственный подход и код, подходящий к этой
+мишени. Статическую форму регистрации или Appium-пример не нужно физически
+встраивать в магазин. Для будущего потока этот же набор артефактов можно
+накапливать после каждой темы; для текущего — это явная карта переноса навыков.</p><footer>ИТМО · Тестирование ПО · Итоговая работа · <a href="%D0%A1%D0%B2%D1%8F%D0%B7%D1%8C%20%D1%81%20%D0%BA%D1%83%D1%80%D1%81%D0%BE%D0%BC.md">Markdown-исходник</a> · <a href="SHA256SUMS.txt">SHA256 файлов</a></footer></main></body></html>
